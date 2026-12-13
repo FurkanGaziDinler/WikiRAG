@@ -1,0 +1,26 @@
+[project]
+name = "wikirag"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5",
+    "pandas>=2.2,<4",
+    "tqdm>=4.66",
+    "datasets>=3.0,<6",
+    "gradio>=5.0,<7",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=5.0,<7",
+    "chromadb>=1.0,<2",
+    "langchain-core>=1.0,<2",
+    "langchain-text-splitters>=1.0,<2",
+    "langchain-huggingface>=1.0,<2",
+    "langchain-chroma>=1.0,<2",
+    "langchain-openai>=1.0,<2",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
