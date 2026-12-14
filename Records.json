@@ -157,6 +157,98 @@
         "MRR@10": 0.8179,
         "nDCG@10": 0.8408
       }
+    },
+    {
+      "id": 8,
+      "time": "2026-12-15T02:06:12",
+      "method": "rerank",
+      "model": "BAAI/bge-base-en-v1.5",
+      "settings": {
+        "question_split": "val",
+        "pool": "all",
+        "k": 5,
+        "n": 1000,
+        "prefix": true,
+        "seed": 42,
+        "candidates": 10,
+        "reranker": "BAAI/bge-reranker-base"
+      },
+      "metrics": {
+        "Recall@1": 0.774,
+        "Recall@3": 0.866,
+        "Recall@5": 0.88,
+        "MRR@5": 0.8181,
+        "nDCG@5": 0.8338
+      }
+    },
+    {
+      "id": 9,
+      "time": "2026-12-15T02:07:48",
+      "method": "rerank",
+      "model": "BAAI/bge-base-en-v1.5",
+      "settings": {
+        "question_split": "val",
+        "pool": "all",
+        "k": 5,
+        "n": 1000,
+        "prefix": true,
+        "seed": 42,
+        "candidates": 30,
+        "reranker": "BAAI/bge-reranker-base"
+      },
+      "metrics": {
+        "Recall@1": 0.786,
+        "Recall@3": 0.892,
+        "Recall@5": 0.908,
+        "MRR@5": 0.8371,
+        "nDCG@5": 0.8551
+      }
+    },
+    {
+      "id": 10,
+      "time": "2026-12-15T02:10:27",
+      "method": "rerank",
+      "model": "BAAI/bge-base-en-v1.5",
+      "settings": {
+        "question_split": "val",
+        "pool": "all",
+        "k": 5,
+        "n": 1000,
+        "prefix": true,
+        "seed": 42,
+        "candidates": 50,
+        "reranker": "BAAI/bge-reranker-base"
+      },
+      "metrics": {
+        "Recall@1": 0.786,
+        "Recall@3": 0.891,
+        "Recall@5": 0.912,
+        "MRR@5": 0.8376,
+        "nDCG@5": 0.8564
+      }
+    },
+    {
+      "id": 11,
+      "time": "2026-12-15T02:15:47",
+      "method": "rerank",
+      "model": "BAAI/bge-base-en-v1.5",
+      "settings": {
+        "question_split": "val",
+        "pool": "all",
+        "k": 5,
+        "n": 1000,
+        "prefix": true,
+        "seed": 42,
+        "candidates": 100,
+        "reranker": "BAAI/bge-reranker-base"
+      },
+      "metrics": {
+        "Recall@1": 0.779,
+        "Recall@3": 0.889,
+        "Recall@5": 0.915,
+        "MRR@5": 0.8344,
+        "nDCG@5": 0.8548
+      }
     }
   ]
 }

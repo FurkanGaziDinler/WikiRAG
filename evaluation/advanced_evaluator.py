@@ -56,8 +56,8 @@ class RetrievalEvaluator:
                 where=where,
                 include=["metadatas", "documents"]
             )
-            all_metas += res["metadatas"]
-            all_docs += res["documents"]
+            all_metas.extend(res["metadatas"])
+            all_docs.extend(res["documents"])
         return all_metas, all_docs
 
     def _rerank(self, questions, all_metas, all_docs, k, batch_size=32):
@@ -121,7 +121,7 @@ class RetrievalEvaluator:
         query_vecs = self.embeddings.embed_documents(queries)
 
         fetch_k = max(k, n_candidates) if use_rerank else k
-        all_metas, all_docs = self._retrieve(query_vecs, fetch_k, search_pool)
+        all_metas, all_docs = self._retrieve(query_vecs, fetch_k, search_pool, batch=10)
         if use_rerank:
             all_metas, all_docs = self._rerank(question, all_metas, all_docs, k)
 
@@ -185,7 +185,7 @@ class RetrievalEvaluator:
 
 if __name__ == "__main__":
     import os
-    os.environ["HIP_VISIBLE_DEVICES"] = "1" # Optional: If you have AMD GPU, set this according to your AMD GPU configuration.
+    os.environ["HIP_VISIBLE_DEVICES"] = "1" # Optional: If you have an AMD GPU, set this according to your AMD GPU configuration.
 
 
     evaluator = RetrievalEvaluator()
