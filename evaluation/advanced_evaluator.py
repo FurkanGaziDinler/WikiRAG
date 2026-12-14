@@ -185,7 +185,7 @@ class RetrievalEvaluator:
 
 if __name__ == "__main__":
     import os
-    os.environ["HIP_VISIBLE_DEVICES"] = "1"
+    os.environ["HIP_VISIBLE_DEVICES"] = "1" # Optional: If you have AMD GPU, set this according to your AMD GPU configuration.
 
 
     evaluator = RetrievalEvaluator()
