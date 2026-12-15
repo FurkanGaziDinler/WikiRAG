@@ -4,8 +4,6 @@ from tqdm import tqdm
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
-import os
-os.environ["HIP_VISIBLE_DEVICES"] = "1"
 import torch
 
 
