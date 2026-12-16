@@ -10,8 +10,6 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
 from tqdm import tqdm
 from records import save_record
-import os
-os.environ["HIP_VISIBLE_DEVICES"] = "1"
 import torch
 
 BGE_PREFIX = "Represent this sentence for searching relevant passages: "
@@ -342,10 +340,9 @@ class RetrievalEvaluator:
             "reranker": self.reranker_model if use_rerank else None,
         }
         if mode != "dense":
-            settings.update({
-                "depth": int(depth), "w_dense": float(w_dense), "w_bm25": float(w_bm25),
-                "rrf_k": int(rrf_k),
-            })
+            settings["depth"] = int(depth)
+        if mode == "hybrid":
+            settings.update({"w_dense": float(w_dense), "w_bm25": float(w_bm25), "rrf_k": int(rrf_k)})
 
         save_record(
             self.base_path / "Records.json",

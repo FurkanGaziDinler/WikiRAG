@@ -3,7 +3,7 @@
     {
       "id": 1,
       "time": "2026-12-16T01:56:58",
-      "method": "simple",
+      "method": "dense",
       "model": "BAAI/bge-base-en-v1.5",
       "settings": {
         "question_split": "val",
@@ -28,7 +28,7 @@
     {
       "id": 2,
       "time": "2026-12-16T01:57:50",
-      "method": "simple",
+      "method": "dense",
       "model": "Qwen/Qwen3-Embedding-0.6B",
       "settings": {
         "question_split": "val",
@@ -53,7 +53,7 @@
     {
       "id": 3,
       "time": "2026-12-16T02:04:40",
-      "method": "simple",
+      "method": "dense",
       "model": "Qwen/Qwen3-Embedding-4B",
       "settings": {
         "question_split": "val",
@@ -70,6 +70,120 @@
         "Recall@10": 0.9352,
         "MRR@10": 0.7987,
         "nDCG@10": 0.8324
+      },
+      "query_prompt": true,
+      "chroma": "Chroma_V3",
+      "collection": "WikiRAG_Qwen3_4B"
+    },
+    {
+      "id": 4,
+      "time": "2026-12-16T19:36:58",
+      "method": "dense",
+      "model": "Qwen/Qwen3-Embedding-4B",
+      "settings": {
+        "question_split": "val",
+        "pool": "all",
+        "k": 10,
+        "n": 10000,
+        "prefix": false,
+        "seed": 2
+      },
+      "metrics": {
+        "Recall@1": 0.7163,
+        "Recall@3": 0.8653,
+        "Recall@5": 0.903,
+        "Recall@10": 0.9345,
+        "MRR@10": 0.7972,
+        "nDCG@10": 0.831
+      },
+      "query_prompt": true,
+      "chroma": "Chroma_V3",
+      "collection": "WikiRAG_Qwen3_4B"
+    },
+    {
+      "id": 5,
+      "time": "2026-12-16T20:11:23",
+      "method": "dense+rerank",
+      "model": "Qwen/Qwen3-Embedding-4B",
+      "settings": {
+        "question_split": "val",
+        "pool": "all",
+        "k": 10,
+        "n": 10000,
+        "prefix": false,
+        "seed": 42,
+        "candidates": 20,
+        "reranker": "BAAI/bge-reranker-v2-m3"
+      },
+      "metrics": {
+        "Recall@1": 0.8704,
+        "Recall@3": 0.9397,
+        "Recall@5": 0.9485,
+        "Recall@10": 0.9549,
+        "MRR@10": 0.9054,
+        "nDCG@10": 0.9178
+      },
+      "query_prompt": true,
+      "chroma": "Chroma_V3",
+      "collection": "WikiRAG_Qwen3_4B"
+    },
+    {
+      "id": 6,
+      "time": "2026-12-16T20:57:38",
+      "method": "hybrid+rerank",
+      "model": "Qwen/Qwen3-Embedding-4B",
+      "settings": {
+        "question_split": "val",
+        "pool": "all",
+        "k": 10,
+        "n": 10000,
+        "prefix": false,
+        "seed": 42,
+        "candidates": 20,
+        "reranker": "BAAI/bge-reranker-v2-m3",
+        "depth": 50,
+        "w_dense": 1.0,
+        "w_bm25": 1.0,
+        "rrf_k": 60
+      },
+      "metrics": {
+        "Recall@1": 0.8873,
+        "Recall@3": 0.9556,
+        "Recall@5": 0.9652,
+        "Recall@10": 0.9708,
+        "MRR@10": 0.922,
+        "nDCG@10": 0.9343
+      },
+      "query_prompt": true,
+      "chroma": "Chroma_V3",
+      "collection": "WikiRAG_Qwen3_4B"
+    },
+    {
+      "id": 7,
+      "time": "2026-12-16T22:28:37",
+      "method": "hybrid+rerank",
+      "model": "Qwen/Qwen3-Embedding-4B",
+      "settings": {
+        "question_split": "val",
+        "pool": "all",
+        "k": 10,
+        "n": 10000,
+        "prefix": false,
+        "seed": 42,
+        "candidates": 50,
+        "reranker": "BAAI/bge-reranker-v2-m3",
+        "depth": 100,
+        "w_dense": 1.0,
+        "w_bm25": 1.0,
+        "rrf_k": 60
+      },
+      "metrics": {
+        "Recall@1": 0.8922,
+        "Recall@3": 0.9655,
+        "Recall@5": 0.9763,
+        "Recall@10": 0.9844,
+        "MRR@10": 0.9297,
+        "nDCG@10": 0.9434
       },
       "query_prompt": true,
       "chroma": "Chroma_V3",
