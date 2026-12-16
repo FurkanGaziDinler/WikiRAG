@@ -179,7 +179,7 @@ class RetrievalEvaluator:
 
         save_record(
             self.base_path / "Records.json",
-            method="simple",
+            method="dense",
             model=self.model_name,
             settings={
                 "question_split": question_split, "pool": search_pool, "k": k,
