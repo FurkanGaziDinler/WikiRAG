@@ -1,6 +1,3 @@
-import os
-os.environ["HIP_VISIBLE_DEVICES"] = "1"
-
 import re
 import ast
 import unicodedata
